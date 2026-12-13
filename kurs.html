@@ -119,6 +119,9 @@ label.lbl{display:block;font-weight:800;margin:16px 0 4px}
 .msg.t{background:#F1F7FE;border:2px solid #DDEBFA;border-bottom-left-radius:6px}.msg.u{background:var(--g);color:#fff;font-weight:700;border-bottom-right-radius:6px}
 .msg .en{font-weight:800;color:#1675B0}.msg .say{border:0;background:#DDF4FF;border-radius:9px;padding:1px 6px;margin:0 2px;font-size:13px;vertical-align:middle}
 .msg b{color:#1675B0}.msg .ktab{margin:8px 0 2px;background:#fff}.mpic{font-size:64px;line-height:1.2;text-align:center}
+.noread .msg.t .txt{display:none}.msg.t .kplay{display:none}.noread .msg.t .kplay{display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;font-size:40px;line-height:1}
+.noread .msg.t{cursor:pointer;min-width:96px}.kplay .wave{font-size:26px;color:var(--b)}.noread .msg.t.now{border-color:var(--b);background:#DDF4FF}
+.chip2.hl{border-color:var(--y);background:#FFF8DB;transform:scale(1.12);transition:transform .2s}
 .mdiv{width:100%;text-align:center;color:#BBB;font-weight:800;letter-spacing:4px}
 .typing i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#9DB9D6;margin:0 2px;animation:tdot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes tdot{50%{transform:translateY(-4px);opacity:.5}}
@@ -308,13 +311,13 @@ function showProfiles(){if(applyUpdate(1))return;stopSay();const ps=P.profiles;
   <div class="muted small">${KID(p)?"Resimli & sesli":LVLNAME[levelOf(p)]} · ${p.xp||0} XP${streakNow(p)?` · 🔥${streakNow(p)}`:""}</div></div>`).join("")}
   <div class="prof new" data-new="1" role="button"><div class="av">＋</div><b>Yeni profil</b><div class="small">Ekle</div></div></div></div>`;
   app.querySelectorAll(".prof").forEach(e=>e.onclick=ev=>{if(ev.target.dataset.ed){showForm(P.profiles.find(p=>p.id===ev.target.dataset.ed));return}
-    if(e.dataset.new){showForm(null);return}P.cur=e.dataset.id;saveP();showChat()})}
+    if(e.dataset.new){showForm(null);return}P.cur=e.dataset.id;saveP();if(KID(prof()))say(prof().name,"tr");showChat()})}
 function showForm(p){const ed=!!p;p=p?JSON.parse(JSON.stringify(p)):{id:"p"+Date.now().toString(36),name:"",av:AVS[Math.floor(Math.random()*AVS.length)],age:"yetiskin",start:0,done:{},xp:0,streak:null,words:{},speak:true,instr:true};
   const draw=()=>{app.innerHTML=`<div class="pad"><h1>${ed?"Profili düzenle":"Yeni profil"}</h1>
   <label class="lbl">Adı</label><input type="text" id="nm" maxlength="20" value="${esc(p.name)}" placeholder="Örneğin Bulut">
   <label class="lbl">Resmi</label><div class="avs">${AVS.map(a=>`<button data-av="${a}" class="${a===p.av?"on":""}">${a}</button>`).join("")}</div>
   <label class="lbl">Kim için?</label>
-  ${[["kucuk","Küçük çocuk","Henüz okumayı bilmiyor: resimlerle, dinleyerek ve konuşarak öğrenir. Ekranda yazı okutulmaz."],["cocuk","Çocuk","Okuyabiliyor: kelimeler ve kısa cümleler, oyun gibi."],["yetiskin","Yetişkin","Kelimeler, cümleler, dinleme ve konuşma; seviyeye göre ilerler."]].map(([k,t,d])=>`<button class="opt ${p.age===k?"on":""}" data-age="${k}"><b>${t}</b><span class="muted small">${d}</span></button>`).join("")}
+  ${[["kucuk","Okuma yazma bilmiyor","Küçük çocuk ya da okuma yazma bilmeyen biri: resimlerle, dinleyerek ve dokunarak öğrenir. Hiçbir şeyi okuması gerekmez; her şey sesli söylenir."],["cocuk","Çocuk","Okuyabiliyor: kelimeler ve kısa cümleler, oyun gibi."],["yetiskin","Yetişkin","Kelimeler, cümleler, dinleme ve konuşma; seviyeye göre ilerler."]].map(([k,t,d])=>`<button class="opt ${p.age===k?"on":""}" data-age="${k}"><b>${t}</b><span class="muted small">${d}</span></button>`).join("")}
   ${p.age==="kucuk"?"":`<label class="lbl">Nereden başlasın?</label>${[[0,"En baştan","Hiç bilmiyorum ya da temelden tekrar etmek istiyorum."],[12,"A1'den","Renkleri, sayıları, basit kelimeleri biliyorum."],[19,"A2'den","Basit cümleler kurabiliyorum."]].map(([k,t,d])=>`<button class="opt ${p.start===k?"on":""}" data-st="${k}"><b>${t}</b><span class="muted small">${d}</span></button>`).join("")}`}
   <div style="height:16px"></div><button class="btn" id="ok">${ed?"Kaydet":"Başla"}</button><div style="height:12px"></div>
   <button class="btn ghost" id="cn">Vazgeç</button>${ed?`<div style="height:22px"></div><button class="btn red" id="del">Profili sil</button>`:""}</div>`;
@@ -345,7 +348,7 @@ function showHome(){if(applyUpdate(1))return;stopSay();const p=prof();if(!p)retu
   $("#go").onclick=()=>nextI&&openUnit(nextI.i);
   $("#rev").onclick=()=>{const it=reviewLesson(p);if(it)runLesson(it,{review:1})};
   app.querySelectorAll(".unit").forEach(b=>b.onclick=()=>{const i=+b.dataset.u;
-    if(!unlocked(p,i)){toast(KID(p)?"Önce önceki üniteyi bitirelim! 🔒":`🔒 Önce önceki ünitenin derslerini en az %${passOf(p)} ile geçmelisin`,3500);return}openUnit(i)});
+    if(!unlocked(p,i)){if(KID(p))say("Önce önceki üniteyi bitirelim!","tr");toast(KID(p)?"Önce önceki üniteyi bitirelim! 🔒":`🔒 Önce önceki ünitenin derslerini en az %${passOf(p)} ile geçmelisin`,3500);return}openUnit(i)});
   const cur=nextI&&app.querySelector(`.unit[data-u="${nextI.i}"]`);if(cur)cur.scrollIntoView({block:"center"})}
 function openUnit(i){const p=prof(),u=UNITS[i],d=p.done[u.id]||[];const li=[0,1,2].find(k=>!d.includes(k));runLesson(buildLesson(p,i,li===undefined?Math.floor(Math.random()*3):li),{ui:i,li:li===undefined?-1:li})}
 function showSettings(){const p=prof();
@@ -410,7 +413,7 @@ function nextItem(){stopSay();if(L.i>=L.items.length){if(L.retry.length){L.items
   const it=L.items[L.i];render(it)}
 function header(){const n=L.items.length;return `<div class="lt"><button class="x" id="quit">✕</button><div class="pb"><i style="width:${Math.round(100*L.i/n)}%"></i></div></div>`}
 function bindQuit(){$("#quit").onclick=()=>{if(confirm("Dersten çıkılsın mı? Bu dersteki ilerleme kaydedilmez."))L&&L.meta&&L.meta.fromChat?showChat({quit:1}):showHome()}}
-function instr(tr,thenEn,slowEn){const p=prof();(async()=>{if(p.instr!==false&&tr)await say(tr,"tr");if(thenEn)await say(thenEn,"en",slowEn||p.slow)})()}
+function instr(tr,thenEn,slowEn){const p=prof();(async()=>{if((p.instr!==false||KID(p))&&tr)await say(tr,"tr");if(thenEn)await say(thenEn,"en",slowEn||p.slow)})()}
 function sayEn(t){say(t,"en",prof().slow)}
 function mark(it,ok){const p=prof();if(it.w&&it.w.key){const r=p.words[it.w.key]||{s:0,t:0};r.s=ok?Math.min(5,r.s+1):Math.max(0,r.s-1);r.t=Date.now();r.n=(r.n||0)+1;if(!ok)r.x=(r.x||0)+1;p.words[it.w.key]=r}
   if(!it._tried){it._tried=1;L.total++;if(ok)L.ok++;else{L.retry.push(Object.assign({},it,{_tried:0,_again:1}));if(it.w&&it.w.key&&!L.miss.includes(it.w.key))L.miss.push(it.w.key)}}}
@@ -449,7 +452,7 @@ function showKonu(i){stopSay();const p=prof(),u=UNITS[i],n=u.notes;if(!n)return;
   if(KID(p)&&n.kid){kidSlides(ex,n);bottom(`<button class="btn ghost" id="rp">🔁 Baştan</button><button class="btn" id="ok">👍 Tamam</button>`);$("#rp").onclick=()=>showKonu(i);$("#ok").onclick=goHome;return}
   ex.innerHTML=konuHtml(n);bindSpk(ex);top0();
   bottom(`<button class="btn ghost" id="ok">Geri</button><button class="btn" id="st">Derse başla</button>`);$("#ok").onclick=goHome;
-  $("#st").onclick=()=>{if(!unlocked(p,i)){toast(KID(p)?"Önce önceki üniteyi bitirelim! 🔒":`🔒 Önce önceki ünitenin derslerini en az %${passOf(p)} ile geçmelisin`,3500);return}openUnit(i)}}
+  $("#st").onclick=()=>{if(!unlocked(p,i)){if(KID(p))say("Önce önceki üniteyi bitirelim!","tr");toast(KID(p)?"Önce önceki üniteyi bitirelim! 🔒":`🔒 Önce önceki ünitenin derslerini en az %${passOf(p)} ile geçmelisin`,3500);return}openUnit(i)}}
 
 function rIntro(ex,it,kid){const w=it.w;
   ex.innerHTML=`<div class="q">${kid?"Yeni kelime!":"Yeni kelime"}</div><div class="big">${pic(w.pic)||"🆕"}</div>${kid?"":`<div class="word">${esc(w.en)}</div><div class="tr">${esc(w.tr)}</div>`}${spkBtns(w.en)}`;
@@ -573,7 +576,8 @@ function scrollChat(){const f=()=>{const b=$("#cbox");if(!b)return;const y=b.scr
 let _clT=null;
 function addMsg(who,html,save){const box=$("#cbox");if(!box)return;const d=document.createElement("div");d.className="mrow "+who;
   d.innerHTML=who==="t"?`<span class="tav">${HOCA.av}</span><div class="msg t">${html}</div>`:who==="d"?`<div class="mdiv">${html}</div>`:`<div class="msg u">${html}</div>`;box.appendChild(d);
-  d.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>say(b.dataset.say,"en",prof().slow));scrollChat();
+  d.querySelectorAll("[data-say]").forEach(b=>b.onclick=e=>{e.stopPropagation();say(b.dataset.say,"en",prof().slow)});
+  const mt=d.querySelector(".msg.t");if(mt&&mt.querySelector("[data-sp]"))mt.onclick=()=>{if(KID(prof())||!document.querySelector(".noread"))replayMsg(mt)};scrollChat();
   if(save!==false&&who!=="d"){const p=prof();p.cl=(p.cl||[]).concat([[who,html]]).slice(-40);clearTimeout(_clT);_clT=setTimeout(saveP,800)}}
 function voiceOn(){const p=prof();return KID(p)||p.tv!==false}
 async function speakMixed(g,text){if(!voiceOn())return;const p=prof(),parts=boldEn(text).split(/\{\{|\}\}/);
@@ -582,12 +586,17 @@ async function speakMixed(g,text){if(!voiceOn())return;const p=prof(),parts=bold
 async function T(g,text,o){chk(g);o=o||{};const box=$("#cbox"),ty=document.createElement("div");ty.className="mrow t";
   ty.innerHTML=`<span class="tav">${HOCA.av}</span><div class="msg t typing"><i></i><i></i><i></i></div>`;box.appendChild(ty);scrollChat();
   await sleep(Math.min(1300,300+text.length*10));ty.remove();chk(g);
-  addMsg("t",(o.pic?`<div class="mpic">${pic(o.pic)}</div>`:"")+(o.html||fmtT(text)));if(!o.silent)await speakMixed(g,o.speak||text);chk(g)}
+  const sp=o.speak||text;
+  addMsg("t",(o.pic?`<div class="mpic">${pic(o.pic)}</div>`:"")+`<button class="kplay" data-sp="${esc(sp)}" aria-label="Dinle">${o.pic?"":pic(o.kp||"🗣️")}<span class="wave">🔊</span></button><div class="txt">${o.html||fmtT(text)}</div>`);
+  const m=$("#cbox").lastElementChild.querySelector(".msg");if(m)m.classList.add("now");if(!o.silent||KID(prof()))await speakMixed(g,sp);if(m)m.classList.remove("now");chk(g)}
+async function replayMsg(el){const sp=el.querySelector("[data-sp]");if(!sp)return;stopSay();const g=CHG;el.classList.add("now");await speakMixed(g,sp.dataset.sp);el.classList.remove("now")}
 function ask(g,chips,o){chk(g);o=o||{};return new Promise((res,rej)=>{const cin=$("#cin");if(!cin)return rej(STOP);
   cin.innerHTML=`<div class="in">${o.hint?`<div class="muted small" style="margin-bottom:6px">${fmtT(o.hint)}</div>`:""}<div class="chips">${chips.map((c,i)=>`<button class="chip2 ${c.big?"big":""}" data-i="${i}">${c.html||esc(c.t)}</button>`).join("")}</div>
    ${o.text?`<div class="tin"><input type="text" id="ctx" placeholder="${esc(o.text)}" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="sbtn" id="csend" aria-label="Gönder">➤</button>${o.mic&&canListen()?`<button class="sbtn" id="cmic" aria-label="Sesle cevap ver">🎤</button>`:""}</div>`:""}</div>`;
   const done=(v,label)=>{cin.innerHTML="";if(label)addMsg("u",label);res(v)};
   cin.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const c=chips[+b.dataset.i];stopSay();done(c.v!==undefined?c.v:c.t,c.lab!==undefined?c.lab:esc(c.t))});
+  if(o.narrate)(async()=>{const bs=[...cin.querySelectorAll("[data-i]")];for(let i=0;i<bs.length&&o.narrate[i];i++){if(!bs[i].isConnected)return;
+      bs.forEach(x=>x.classList.remove("hl"));bs[i].classList.add("hl");await say(o.narrate[i],"tr");await sleep(150)}bs.forEach(x=>x.classList.remove("hl"))})();
   if(o.text){const inp=$("#ctx"),send=()=>{const v=inp.value.trim();if(!v)return;stopSay();done({text:v},esc(v))};$("#csend").onclick=send;inp.onkeydown=e=>{if(e.key==="Enter")send()};
     if(!NAT)setTimeout(()=>{try{inp.focus()}catch(e){}},50);
     const mb=$("#cmic");if(mb)mb.onclick=async()=>{if(mb.classList.contains("rec")){stopListen();return}stopSay();mb.classList.add("rec");mb.textContent="⏹";
@@ -636,9 +645,10 @@ function checkAns(q,u,text){const tk=ntoks(text),turkish=/[çğıöşüÇĞİÖ�
 /* --------- sohbet ekranı */
 function showChat(ctx){if(applyUpdate(1))return;stopSay();const p=prof();if(!p)return showProfiles();HOMEV="chat";L=null;const g=++CHG;
   app.innerHTML=`<div class="top chatv"><button class="chip" id="who"><span class="av">${p.av}</span>${esc(p.name)} ▾</button><span class="sp"></span>
-   <button class="chip" id="tv" title="Öğretmenin sesi">${voiceOn()?"🔊":"🔇"}</button><button class="chip" id="map" title="Ders haritası">🗺️</button>
+   ${KID(p)?`<button class="chip" id="txt" title="Yazıları göster / gizle (anne-baba için)">🔤</button>`:""}<button class="chip" id="tv" title="Öğretmenin sesi">${voiceOn()?"🔊":"🔇"}</button><button class="chip" id="map" title="Ders haritası">🗺️</button>
    <button class="chip" id="rep" title="İlerleme raporu">📊</button><button class="chip" id="set" title="Ayarlar">⚙️</button></div>
-   <div class="chat" id="cbox"></div><div class="cin" id="cin"></div>`;
+   <div class="chat ${KID(p)&&!p.showTxt?"noread":""}" id="cbox"></div><div class="cin" id="cin"></div>`;
+  if($("#txt"))$("#txt").onclick=()=>{p.showTxt=!p.showTxt;saveP();$("#cbox").classList.toggle("noread",!p.showTxt)};
   $("#who").onclick=showProfiles;$("#map").onclick=showHome;$("#rep").onclick=showReport;$("#set").onclick=showSettings;
   $("#tv").onclick=()=>{if(KID(p)){toast("Çocuk profilinde öğretmen hep sesli konuşur");return}p.tv=p.tv===false;saveP();$("#tv").textContent=voiceOn()?"🔊":"🔇";if(!voiceOn())stopSay()};
   const old=(p.cl||[]).slice(-12);old.forEach(([w,h])=>addMsg(w,h,false));if(old.length)addMsg("d","· · ·",false);
@@ -684,8 +694,9 @@ function lessonIntro(p,nx){const u=nx.u,kid=KID(p),again=p.last&&!p.last.passed&
     +(again?" Bu sefer acele etme, her soruyu dikkatlice oku. 🙂":" Hazırsan başlıyoruz!")}
 function chatLesson(ui,li,skipKonu){const p=prof();let it=buildLesson(p,ui,li);if(skipKonu)it=it.filter(x=>x.t!=="konu");CHG++;runLesson(it,{ui,li,fromChat:1})}
 async function menu(g){const p=prof(),kid=KID(p),nx=nextLesson(p),hard=hardWords(p,5),td=(p.log||{})[today()];CH.menuN++;
-  if(kid){await T(g,CH.menuN===1?"Ne yapalım? ▶️ ders, 🎧 hikâye, 🎮 oyun.":pickOne(["Şimdi ne yapalım?","Başka ne yapalım?"]));
-    const c=await ask(g,[{html:"▶️",v:"ders",big:1,lab:"▶️"},{html:"🎧",v:"hikaye",big:1,lab:"🎧"},{html:"🎮",v:"oyun",big:1,lab:"🎮"},{html:"💬",v:"sohbet",big:1,lab:"💬"},{html:"👋",v:"bye",big:1,lab:"👋"}]);
+  if(kid){await T(g,pickOne(["Şimdi ne yapalım? Birini seç!","Ne yapmak istersin? Birini seç!"]),{kp:"🤔"});
+    const c=await ask(g,[{html:"▶️",v:"ders",big:1,lab:"▶️"},{html:"🎧",v:"hikaye",big:1,lab:"🎧"},{html:"🎮",v:"oyun",big:1,lab:"🎮"},{html:"💬",v:"sohbet",big:1,lab:"💬"},{html:"👋",v:"bye",big:1,lab:"👋"}],
+      {narrate:CH.menuN===1?["Ders yapmak için bu","Hikâye dinlemek için bu","Oyun oynamak için bu","Sohbet etmek için bu","Bitirmek için bu"]:null});
     if(c==="ders"){if(!nx){await T(g,"Bütün dersleri bitirdin! Çok çalışkansın! 🏆");return}await T(g,lessonIntro(p,nx));chatLesson(nx.ui,nx.li);throw STOP}
     if(c==="hikaye")return kidStory(g,nx?nx.u:UNITS[0]);if(c==="oyun")return picGame(g);if(c==="sohbet")return convo(g);return bye(g)}
   const ch=[];if(nx)ch.push({t:`▶️ ${nx.li===0?"Yeni üniteye başla":"Derse devam et"}: ${nx.u.title}`,v:"ders"});
@@ -738,7 +749,7 @@ async function askOne(g,q,u,kid){const p=prof(),M=p.mem;
 async function wordQuiz(g,ws){const p=prof(),kid=KID(p);ws=ws.slice(0,5);let ok=0;
   await T(g,kid?"Hadi bu kelimeleri tekrar edelim!":"Zorlandığın kelimeleri birlikte tekrar edelim. 💪");
   for(const w of ws){const u=UNITS.find(v=>v.id===w.u),os=shuffle([w,...otherWords(u,w,2,kid)]);let r;
-    if(kid){await T(g,`Hangisi {{${w.en}}}?`);r=await ask(g,os.map(kidChip))}
+    if(kid){await T(g,`Hangisi {{${w.en}}}?`,{kp:"👂"});r=await ask(g,os.map(kidChip))}
     else if(Math.random()<.5){await T(g,`{{${w.en}}} ne demek?`);r=await ask(g,os.map(o=>({t:o.tr,v:o})))}
     else{await T(g,`"${w.tr}" İngilizcede nasıl söylenir?`,{silent:true});r=await ask(g,os.map(o=>({t:o.en,v:o})))}
     const good=r===w;srs(w,good);if(good){ok++;await T(g,pickOne(["✓ Doğru!","✓ Aferin!","✓ Süper!"])+` {{${w.en}}} = ${w.tr}`)}
@@ -755,7 +766,7 @@ async function afterLesson(g,r){const p=prof(),kid=KID(p),u=UNITS[r.ui],nx=nextL
   if(r.review){await T(g,`Tekrar bitti: %${r.acc} doğru. ${r.acc>=80?"Kelimeler yerine oturuyor! 👏":"Bunları sık sık tekrar edelim. 🙂"}`);return}
   if(!r.passed){await T(g,kid?"Biraz daha çalışalım, sen yaparsın! 💪":`Bu ders %${r.acc} oldu; geçmek için %${r.need} gerekiyor. Hiç sorun değil, tekrar ettikçe oturacak. 💪`);
     if(miss.length&&!kid)await T(g,`Özellikle şunlarda zorlandın: ${ml}`);
-    const c=await ask(g,kid?[{html:"🔁",v:"tekrar",big:1,lab:"🔁"},{html:"🎮",v:"zor",big:1,lab:"🎮"}]:[{t:"🔁 Dersi tekrar dene",v:"tekrar"},...(u.notes?[{t:"📖 Önce konuyu anlat",v:"konu"}]:[]),...(miss.length?[{t:"🔁 Zorlandığım kelimeler",v:"zor"}]:[]),{t:"Sonra",v:"x"}]);
+    const c=await ask(g,kid?[{html:"🔁",v:"tekrar",big:1,lab:"🔁"},{html:"🎮",v:"zor",big:1,lab:"🎮"},{html:"👍",v:"x",big:1,lab:"👍"}]:[{t:"🔁 Dersi tekrar dene",v:"tekrar"},...(u.notes?[{t:"📖 Önce konuyu anlat",v:"konu"}]:[]),...(miss.length?[{t:"🔁 Zorlandığım kelimeler",v:"zor"}]:[]),{t:"Sonra",v:"x"}],kid?{narrate:["Dersi tekrar yapmak için bu","Kelime oyunu için bu","Sonra yapmak için bu"]}:{});
     if(c==="tekrar"){chatLesson(r.ui,r.li,true);throw STOP}if(c==="konu")return konuChat(g,{ui:r.ui,li:r.li,u});if(c==="zor"&&miss.length)return wordQuiz(g,miss);return}
   if(r.unitNow)await T(g,`🏆 {{Congratulations!}} ${kid?`${u.icon} bitti, yeni bir çıkartma kazandın!`:`**${u.title}** ünitesini bitirdin!`} ${nx?(kid?`Sıradaki: ${nx.u.icon}`:`Sıradaki ünite: ${nx.u.icon} **${nx.u.title}**.`):"Bütün üniteleri bitirdin! 🎉"}`);
   else await T(g,`${r.acc>=90?"{{Excellent!}}":"{{Well done!}}"} ${kid?"Dersi bitirdin! 🌟":`Dersi %${r.acc} ile geçtin.`} ${miss.length&&!kid?`Sadece şunlar biraz zorladı: ${ml}. Sonra tekrar ederiz.`:miss.length?"":"Hiç hata yapmadın! 🌟"}`);
@@ -763,7 +774,7 @@ async function afterLesson(g,r){const p=prof(),kid=KID(p),u=UNITS[r.ui],nx=nextL
 async function bye(g){const p=prof(),kid=KID(p),td=(p.log||{})[today()],hard=hardWords(p,3);
   await T(g,td&&(td.n||td.cv)?`Bugün ${td.n?td.n+" ders yaptın ve ":""}${td.xp} puan kazandın. {{See you tomorrow, ${p.name}!}} 👋`:`{{See you soon, ${p.name}!}} 👋`);
   if(hard.length&&!kid)await T(g,`Yarın ${hard.map(h=>`{{${h.w.en}}}`).join(", ")} kelimelerini birlikte tekrar ederiz.`,{silent:true});
-  await ask(g,[kid?{html:"▶️",v:1,big:1,lab:"▶️"}:{t:"🔁 Devam etmek istiyorum",v:1}])}
+  await ask(g,[kid?{html:"▶️",v:1,big:1,lab:"▶️"}:{t:"🔁 Devam etmek istiyorum",v:1}],kid?{narrate:["Tekrar oynamak için buna dokun"]}:{})}
 
 
 /* ============================================================ başlat */
