@@ -88,6 +88,30 @@ label.lbl{display:block;font-weight:800;margin:16px 0 4px}
 .row{display:flex;gap:10px}.row>*{flex:1}
 .sett label{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--l);font-weight:700}
 .sett input[type=checkbox]{width:22px;height:22px}
+/* Konu anlatımı */
+.urow{display:flex;gap:8px;align-items:stretch;margin:12px 0}.urow .unit{margin:0;flex:1;min-width:0}
+.nb{border:2px solid var(--l);border-bottom-width:5px;border-radius:18px;background:#fff;font-size:24px;width:58px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}
+.nb small{font-size:11px;font-weight:800;color:var(--b)}
+.konu h2{font-size:22px;margin:4px 0 10px}.konu p{margin:0 0 12px;line-height:1.5}.konu b{color:#1675B0}
+.ktab{width:100%;border-collapse:collapse;margin:6px 0 16px;font-size:15px}.ktab th,.ktab td{border:1px solid var(--l);padding:7px 9px;text-align:left;vertical-align:top}.ktab th{background:var(--soft);font-weight:800}
+.kex{display:flex;align-items:center;gap:10px;border:2px solid var(--l);border-radius:14px;padding:8px 10px;margin:8px 0}.kex .t{flex:1;min-width:0}.kex .t b{display:block;color:var(--t)}.kex .t span{color:var(--m);font-size:15px}
+.kex button{border:0;background:#DDF4FF;border-radius:12px;font-size:20px;width:44px;height:44px;flex-shrink:0}
+.kx{border-radius:14px;background:#FFF7F7;border:2px solid #FFDFE0;padding:10px 12px;margin:8px 0;font-size:15px}.kx s{color:var(--rd)}.kx .ok{color:#58A700;font-weight:800}.kx .why{color:var(--m);display:block;margin-top:3px}
+.ktip{background:#FFF8DB;border:2px solid #FFE58A;border-radius:14px;padding:10px 12px;margin:14px 0;font-size:15px}
+.kh{font-weight:800;color:var(--m);font-size:13px;letter-spacing:.5px;text-transform:uppercase;margin:18px 0 4px}
+.slide{text-align:center}.slide .big{font-size:120px;min-height:150px;display:flex;align-items:center;justify-content:center}
+.sdots{display:flex;gap:6px;justify-content:center;margin:10px 0}.sdots i{width:12px;height:12px;border-radius:50%;background:var(--l)}.sdots i.on{background:var(--b)}
+/* Rapor */
+.rep h2{margin:24px 0 8px;font-size:19px}
+.rk{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:14px}.rk div{border:2px solid var(--l);border-radius:16px;padding:10px 12px}.rk b{display:block;font-size:21px}.rk span{color:var(--m);font-size:13px;font-weight:700}
+.chart{display:flex;align-items:flex-end;gap:8px;height:150px;border-bottom:2px solid var(--l);padding-top:4px;margin-top:8px}.chart .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.chart .c i{display:block;width:100%;max-width:38px;background:var(--b);border-radius:8px 8px 0 0;min-height:2px}.chart .c i.today{background:var(--g)}.chart .c small{font-size:12px;font-weight:800;color:var(--m)}
+.days{display:flex;gap:8px;margin-top:4px}.days span{flex:1;text-align:center;font-size:12px;font-weight:700;color:var(--m)}
+.lvb{margin:10px 0}.lvb .pb{height:12px;margin-top:4px}
+.ut{width:100%;border-collapse:separate;border-spacing:0 4px;font-size:14px}.ut td{padding:6px 4px}.ut .s{text-align:center;font-weight:800;border-radius:8px;width:52px}
+.s.ok{background:#D7FFB8;color:#58A700}.s.lo{background:#FFE9C7;color:#B26A00}.s.no{color:#BBB}
+.hw{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--l)}.hw .p{font-size:28px;width:44px;text-align:center;flex-shrink:0}.hw .t{flex:1;min-width:0}.hw .n{color:var(--rd);font-weight:800;font-size:14px;white-space:nowrap}
+.stk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.stk div{font-size:44px;text-align:center;border:2px dashed var(--l);border-radius:18px;padding:6px 0}.stk div.on{border:2px solid var(--y);background:#FFF8DB}.stk div.off{filter:grayscale(1);opacity:.3}
 </style>
 </head>
 <body>
@@ -115,6 +139,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=(a,n)=>shuffle(a).slice(0,n);
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dkey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const fmtMin=m=>m<60?m+" dk":Math.floor(m/60)+" sa "+(m%60)+" dk";
+const top0=()=>{try{window.scrollTo(0,0);document.body.scrollTop=0;if(document.scrollingElement)document.scrollingElement.scrollTop=0}catch(e){}};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function toast(t,ms){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",ms||2600)}
 const UNITS=KURS.units;
@@ -197,8 +224,8 @@ function pic(x,cls){if(!x)return "";if(x[0]==="#")return `<span class="sw" style
   if(x.startsWith("n:")){const n=+x.slice(2),c=n<=5?n:n<=6?3:n<=8?4:5;return `<span class="stars" style="grid-template-columns:repeat(${c},auto)">${"<i>⭐</i>".repeat(n)}</span>`}return esc(x)}
 
 /* ============================================================ telaffuz puanı (hedef cümle ↔ duyulan) */
-const CONTR={"i'm":"i am","you're":"you are","it's":"it is","don't":"do not","doesn't":"does not","didn't":"did not","can't":"can not","cannot":"can not","isn't":"is not","aren't":"are not","let's":"let us","what's":"what is","i'll":"i will","won't":"will not","o'clock":"oclock","that's":"that is","he's":"he is","she's":"she is","we're":"we are","they're":"they are"};
-const NUM={"0":"zero","1":"one","2":"two","3":"three","4":"four","5":"five","6":"six","7":"seven","8":"eight","9":"nine","10":"ten","11":"eleven","12":"twelve"};
+const CONTR={"i'm":"i am","you're":"you are","it's":"it is","don't":"do not","doesn't":"does not","didn't":"did not","can't":"can not","cannot":"can not","isn't":"is not","aren't":"are not","let's":"let us","what's":"what is","i'll":"i will","won't":"will not","o'clock":"oclock","that's":"that is","he's":"he is","she's":"she is","we're":"we are","they're":"they are","i'd":"i would","you'll":"you will","we'll":"we will","they'll":"they will","he'll":"he will","she'll":"she will","it'll":"it will","wasn't":"was not","weren't":"were not","shouldn't":"should not","couldn't":"could not","haven't":"have not","hasn't":"has not","i've":"i have","you've":"you have","there's":"there is","you'd":"you would","who's":"who is","where's":"where is"};
+const NUM={"0":"zero","1":"one","2":"two","3":"three","4":"four","5":"five","6":"six","7":"seven","8":"eight","9":"nine","10":"ten","11":"eleven","12":"twelve","13":"thirteen","15":"fifteen","20":"twenty","30":"thirty"};
 const HOMO={two:["to","too"],four:["for","fore"],eight:["ate"],one:["won"],red:["read"],sea:["see"],see:["sea"],sun:["son"],son:["sun"],no:["know"],right:["write"],hi:["high"],pear:["pair","bear"],flower:["flour"],tea:["t"],i:["eye"],eye:["i","ai"],ate:["eight"],bye:["by","buy"],buy:["by","bye"],hour:["our"],week:["weak"],cherry:["sherry"],cat:["kat"],ear:["year"]};
 const norm=w=>{w=w.toLowerCase().replace(/’/g,"'");return (CONTR[w]||NUM[w]||w.replace(/^'+|'+$/g,"")).split(" ")};
 const toks=t=>(t.match(/[A-Za-z0-9']+/g)||[]);
@@ -225,8 +252,9 @@ function otherWords(u,w,n,needPic){let pool=u.words.map(x=>W(u,x)).filter(o=>o.e
 function speakable(){return canListen()&&prof().speak!==false}
 function buildLesson(p,ui,li){const u=UNITS[ui],ws=u.words.map(x=>W(u,x)),ph=u.phrases.map(x=>Ph(u,x)),half=Math.ceil(ws.length/2),A=ws.slice(0,half),B=ws.slice(half),it=[];
   const hasPic=ws.every(w=>w.pic);
+  if(li===0&&u.notes&&(!KID(p)||u.notes.kid))it.push({t:"konu",ui});   // ünitenin ilk dersi konu anlatımıyla başlar
   if(KID(p)){                                            // okumayan çocuk: resim + ses, hiç yazı okutulmaz
-    if(li===0){A.forEach(w=>it.push({t:"intro",w}));shuffle(A).forEach(w=>it.push({t:"pickPic",w,o:shuffle([w,...otherWords(u,w,2,true)])}));if(speakable())pick(A,2).forEach(w=>it.push({t:"speak",w,target:w.en}))}
+    if(li===0){A.forEach(w=>it.push({t:"intro",w}));shuffle(A).slice(0,6).forEach(w=>it.push({t:"pickPic",w,o:shuffle([w,...otherWords(u,w,2,true)])}));if(speakable())pick(A,2).forEach(w=>it.push({t:"speak",w,target:w.en}))}
     else if(li===1){B.forEach(w=>it.push({t:"intro",w}));pick(ws,6).forEach(w=>it.push({t:"pickPic",w,o:shuffle([w,...otherWords(u,w,3,true)])}));if(speakable())pick(B,2).forEach(w=>it.push({t:"speak",w,target:w.en}))}
     else{pick(ph,3).forEach(x=>it.push(speakable()?{t:"speak",w:x,target:x.en,phrase:1}:{t:"introPh",w:x}));pick(ws,6).forEach(w=>it.push({t:"pickPic",w,o:shuffle([w,...otherWords(u,w,3,true)])}));if(speakable())pick(ws,2).forEach(w=>it.push({t:"speak",w,target:w.en}))}
     return it}
@@ -250,7 +278,8 @@ function fillItem(u,x){const tk=toks(x.en);const cand=tk.map((t,i)=>({t,i})).fil
 function reviewLesson(p){const done=new Set(Object.keys(p.done).filter(k=>(p.done[k]||[]).length));const ws=[];
   UNITS.forEach(u=>{if(done.has(u.id)&&(!KID(p)||u.level==="A0"))u.words.forEach(x=>ws.push(W(u,x)))});if(ws.length<4)return null;
   const sc=w=>{const r=p.words[w.key];return r?r.s*3+Math.min(5,(Date.now()-r.t)/864e5*-1+5):0};
-  const chosen=ws.sort((a,b)=>sc(a)-sc(b)).slice(0,8),it=[];
+  return wordLesson(p,ws.sort((a,b)=>sc(a)-sc(b)).slice(0,8))}
+function wordLesson(p,chosen){const it=[];                  // verilen kelimelerden alıştırma dersi (tekrar ve rapordaki "zorlandığı kelimeler")
   chosen.forEach((w,i)=>{const u=UNITS.find(v=>v.id===w.u);if(KID(p)||(w.pic&&i%3===0))it.push({t:"pickPic",w,o:shuffle([w,...otherWords(u,w,3,true)])});
     else it.push(i%3===1?{t:"pickTr",w,o:shuffle([w,...otherWords(u,w,3)])}:{t:"pickEn",w,o:shuffle([w,...otherWords(u,w,3)])})});
   if(speakable())pick(chosen,2).forEach(w=>it.push({t:"speak",w,target:w.en}));return it}
@@ -288,14 +317,15 @@ function lastTry(p,u){const d=p.done[u.id]||[],li=[0,1,2].find(k=>!d.includes(k)
 function showHome(){if(applyUpdate(1))return;stopSay();const p=prof();if(!p)return showProfiles();const vis=units(p);let lastLvl="";
   const nextI=vis.find(x=>x.i>=p.start&&unlocked(p,x.i)&&!unitDone(p,x.i))||vis.find(x=>unlocked(p,x.i)&&!unitDone(p,x.i));
   app.innerHTML=`<div class="top"><button class="chip" id="who"><span class="av">${p.av}</span>${esc(p.name)} ▾</button><span class="sp"></span>
-   <span class="stat" title="Seri">🔥 ${streakNow(p)}</span><span class="stat" title="Puan">⭐ ${p.xp||0}</span><button class="chip" id="set" title="Ayarlar">⚙️</button></div>
+   <span class="stat" title="Seri">🔥 ${streakNow(p)}</span><span class="stat" title="Puan">⭐ ${p.xp||0}</span><button class="chip" id="rep" title="İlerleme raporu">📊</button><button class="chip" id="set" title="Ayarlar">⚙️</button></div>
   <div class="path">${vis.map(({u,i})=>{const d=(p.done[u.id]||[]).length,lk=!unlocked(p,i);let h="";
     if(!KID(p)&&u.level!==lastLvl){lastLvl=u.level;h+=`<div class="sec">${LVLNAME[u.level]}</div>`}
-    return h+`<button class="unit ${d>=3?"done":""} ${lk?"lock":""}" data-u="${i}"><span class="ic">${lk?"🔒":u.icon}</span><span class="tt"><b>${esc(u.title)}</b>
+    return h+`<div class="urow"><button class="unit ${d>=3?"done":""} ${lk?"lock":""}" data-u="${i}"><span class="ic">${lk?"🔒":u.icon}</span><span class="tt"><b>${esc(u.title)}</b>
     <span class="muted small">${d>=3?"Tamamlandı ✓":lk?`Önceki üniteyi geçince açılır (her derste en az %${passOf(p)})`:lastTry(p,u)?lastTry(p,u):i<p.start&&!d?"Bildiğin konu: istersen tekrar et":(KID(p)?u.words.slice(0,4).map(w=>pic(w[2])).join(" "):u.words.slice(0,4).map(w=>esc(w[0])).join(", "))}</span>
-    <span class="dots">${[0,1,2].map(k=>`<i class="${(p.done[u.id]||[]).includes(k)?"on":""}"></i>`).join("")}</span></span></button>`}).join("")}</div>
+    <span class="dots">${[0,1,2].map(k=>`<i class="${(p.done[u.id]||[]).includes(k)?"on":""}"></i>`).join("")}</span></span></button>${u.notes&&(!KID(p)||u.notes.kid)?`<button class="nb" data-n="${i}" title="Konu anlatımı">${KID(p)?"🎧":"📖"}<small>${KID(p)?"Dinle":"Konu"}</small></button>`:""}</div>`}).join("")}</div>
   <div class="bar"><div class="in"><button class="btn ghost" id="rev" ${reviewLesson(p)?"":"disabled"}>🔁 Tekrar</button><button class="btn" id="go" ${nextI?"":"disabled"}>${nextI?"Devam et":"Hepsi bitti 🎉"}</button></div></div>`;
-  $("#who").onclick=showProfiles;$("#set").onclick=showSettings;
+  $("#who").onclick=showProfiles;$("#set").onclick=showSettings;$("#rep").onclick=showReport;
+  app.querySelectorAll(".nb").forEach(b=>b.onclick=()=>showKonu(+b.dataset.n));
   $("#go").onclick=()=>nextI&&openUnit(nextI.i);
   $("#rev").onclick=()=>{const it=reviewLesson(p);if(it)runLesson(it,{review:1})};
   app.querySelectorAll(".unit").forEach(b=>b.onclick=()=>{const i=+b.dataset.u;
@@ -314,7 +344,46 @@ function showSettings(){const p=prof();
   <p class="muted small">${canListen()?"🎤 Mikrofon kullanılabilir.":"🎤 Bu cihazda konuşma tanıma yok; konuşma alıştırmaları atlanır."} İlerleme bu cihazda kayıtlı.${NAT&&NAT.version?` Ders sürümü: ${NAT.version()}.`:""}${UPD.apk?` <b>Yeni bir uygulama sürümü var; kurulması gerekiyor.</b>`:""}</p></div>`;
   $("#s1").onchange=e=>{p.speak=e.target.checked;saveP()};$("#s2").onchange=e=>{p.instr=e.target.checked;saveP()};$("#s3").onchange=e=>{p.slow=e.target.checked;saveP()};$("#s4").onchange=e=>{p.pass=+e.target.value;saveP()};
   $("#ed").onclick=()=>showForm(p);$("#bk").onclick=showHome;
-  $("#rs").onclick=()=>{if(confirm(`${p.name} için bütün ilerleme silinsin mi?`)){p.done={};p.best={};p.xp=0;p.words={};p.streak=null;saveP();showHome()}}}
+  $("#rs").onclick=()=>{if(confirm(`${p.name} için bütün ilerleme silinsin mi?`)){p.done={};p.best={};p.xp=0;p.words={};p.streak=null;p.log={};p.maxS=0;saveP();showHome()}}}
+
+/* ============================================================ ilerleme raporu */
+const GUN=["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"];
+function hardWords(p,n){const out=[];units(p).forEach(({u})=>u.words.forEach(x=>{const w=W(u,x),r=p.words[w.key];if(r&&r.x&&r.s<4)out.push({w,r})}));
+  return out.sort((a,b)=>b.r.x-a.r.x||a.r.s-b.r.s||b.r.t-a.r.t).slice(0,n)}
+function showReport(){stopSay();const p=prof(),kid=KID(p),vis=units(p),lg=p.log||{},days=[];
+  for(let k=6;k>=0;k--){const d=new Date();d.setDate(d.getDate()-k);const key=dkey(d);days.push({g:GUN[d.getDay()],e:lg[key]||{n:0,xp:0,ok:0,tot:0,sec:0},today:k===0})}
+  const all=Object.values(lg),sum=f=>all.reduce((a,e)=>a+(e[f]||0),0);
+  const passed=vis.reduce((a,x)=>a+(p.done[x.u.id]||[]).length,0),totalL=vis.length*3,unitsDone=vis.filter(x=>unitDone(p,x.i)).length;
+  const acc=sum("tot")?Math.round(100*sum("ok")/sum("tot")):null,mins=Math.round(sum("sec")/60);
+  const wkSec=days.reduce((a,d)=>a+d.e.sec,0),wkN=days.reduce((a,d)=>a+d.e.n,0),maxXp=Math.max(10,...days.map(d=>d.e.xp));
+  let learned=0,studied=0,totalW=0;vis.forEach(({u})=>u.words.forEach(x=>{totalW++;const r=p.words[u.id+":"+x[0]];if(r){studied++;if(r.s>=3)learned++}}));
+  const hard=hardWords(p,10),need=passOf(p);
+  const lv=["A0","A1","A2"].map(l=>{const us=vis.filter(x=>x.u.level===l);if(!us.length)return "";const d=us.reduce((a,x)=>a+(p.done[x.u.id]||[]).length,0),t=us.length*3;
+    return `<div class="lvb"><b>${LVLNAME[l]}</b> <span class="muted small">${d}/${t} ders</span><div class="pb"><i style="width:${Math.round(100*d/t)}%"></i></div></div>`}).join("");
+  const ut=vis.map(({u})=>{const b=(p.best||{})[u.id]||[],d=p.done[u.id]||[];
+    return `<tr><td style="font-size:22px">${u.icon}</td><td>${esc(u.title)}</td>${[0,1,2].map(k=>{const s=b[k],ok=d.includes(k);return `<td class="s ${ok?"ok":s?"lo":"no"}">${s?"%"+s:ok?"✓":"–"}</td>`}).join("")}</tr>`}).join("");
+  const kidTop=kid?`<div class="card" style="text-align:center;margin-top:14px"><div style="font-size:20px;font-weight:800">Çıkartmalarım</div>
+    <div class="stk">${vis.map(({u,i})=>`<div class="${unitDone(p,i)?"on":"off"}">${u.icon}</div>`).join("")}</div><div style="font-size:30px;font-weight:800">⭐ ${p.xp||0}</div></div>
+    <h2>Anne-baba için ayrıntılar</h2>`:"";
+  app.innerHTML=`<div class="pad rep"><div style="display:flex;align-items:center;gap:12px"><span style="font-size:44px">${p.av}</span><div><h1 style="margin:0">${esc(p.name)}</h1>
+    <div class="muted">İlerleme raporu · ${LVLNAME[levelOf(p)]}</div></div></div>${kidTop}
+   <div class="rk"><div><b>🔥 ${streakNow(p)}</b><span>günlük seri (en uzun ${Math.max(p.maxS||0,streakNow(p))})</span></div><div><b>⭐ ${p.xp||0}</b><span>toplam puan</span></div>
+    <div><b>✅ ${passed}/${totalL}</b><span>geçilen ders</span></div><div><b>🏆 ${unitsDone}/${vis.length}</b><span>biten ünite</span></div>
+    <div><b>🎯 ${acc===null?"–":"%"+acc}</b><span>ilk denemede doğru</span></div><div><b>⏱️ ${fmtMin(mins)}</b><span>toplam çalışma</span></div>
+    <div><b>📚 ${learned}/${totalW}</b><span>iyi bilinen kelime</span></div><div><b>📝 ${studied}</b><span>çalışılan kelime</span></div></div>
+   <h2>Son 7 gün</h2><div class="muted small">${wkN} ders · ${fmtMin(Math.round(wkSec/60))} çalışma · çubuklar o gün kazanılan puanı gösterir</div>
+   <div class="chart">${days.map(d=>`<div class="c"><small>${d.e.xp||""}</small><i class="${d.today?"today":""}" style="height:${Math.round(85*d.e.xp/maxXp)}%"></i></div>`).join("")}</div>
+   <div class="days">${days.map(d=>`<span>${d.today?"Bugün":d.g}</span>`).join("")}</div>
+   <h2>Seviyeler</h2>${lv}
+   <h2>Zorlandığı kelimeler</h2>${hard.length?hard.map(({w,r})=>`<div class="hw"><span class="p">${w.pic?pic(w.pic):"📝"}</span><span class="t"><b>${esc(w.en)}</b> = ${esc(w.tr)}</span><span class="n">${r.x} kez yanlış</span></div>`).join("")
+     +`<div style="height:12px"></div><button class="btn blue" id="hwb">🔁 Bu kelimeleri çalış</button>`:`<div class="muted">Henüz zorlandığı bir kelime yok. 👏</div>`}
+   <h2>Üniteler</h2><div class="muted small">Her dersin en iyi puanı · geçmek için en az %${need}</div>
+   <table class="ut"><tr><td></td><td></td><td class="muted small" style="text-align:center">1. ders</td><td class="muted small" style="text-align:center">2. ders</td><td class="muted small" style="text-align:center">3. ders</td></tr>${ut}</table>
+   ${all.length?"":`<p class="muted small">Günlük çalışma kayıtları bu sürümle birlikte tutulmaya başlandı; daha önceki çalışmalar puanlarda ve ünite durumunda görünür.</p>`}
+   <div style="height:90px"></div></div><div class="bar"><div class="in"><button class="btn" id="bk">Tamam</button></div></div>`;
+  top0();$("#bk").onclick=showHome;
+  if(hard.length)$("#hwb").onclick=()=>runLesson(wordLesson(p,hard.map(h=>h.w)),{review:1});
+  if(kid)say(unitsDone?`Aferin! ${unitsDone} çıkartman var.`:"Haydi, ilk çıkartmanı kazanalım!","tr")}
 
 /* ============================================================ ders motoru */
 const PRAISE=["Harika!","Süper!","Aferin!","Mükemmel!","Çok iyi!"];
@@ -326,7 +395,7 @@ function header(){const n=L.items.length;return `<div class="lt"><button class="
 function bindQuit(){$("#quit").onclick=()=>{if(confirm("Dersten çıkılsın mı? Bu dersteki ilerleme kaydedilmez."))showHome()}}
 function instr(tr,thenEn,slowEn){const p=prof();(async()=>{if(p.instr!==false&&tr)await say(tr,"tr");if(thenEn)await say(thenEn,"en",slowEn||p.slow)})()}
 function sayEn(t){say(t,"en",prof().slow)}
-function mark(it,ok){const p=prof();if(it.w&&it.w.key){const r=p.words[it.w.key]||{s:0,t:0};r.s=ok?Math.min(5,r.s+1):Math.max(0,r.s-1);r.t=Date.now();p.words[it.w.key]=r}
+function mark(it,ok){const p=prof();if(it.w&&it.w.key){const r=p.words[it.w.key]||{s:0,t:0};r.s=ok?Math.min(5,r.s+1):Math.max(0,r.s-1);r.t=Date.now();r.n=(r.n||0)+1;if(!ok)r.x=(r.x||0)+1;p.words[it.w.key]=r}
   if(!it._tried){it._tried=1;L.total++;if(ok)L.ok++;else L.retry.push(Object.assign({},it,{_tried:0,_again:1}))}}
 function feedback(ok,it,detail,extra){const kid=KID(prof());beep(ok);
   const fb=document.createElement("div");fb.className="fb "+(ok?"ok":"no");
@@ -334,11 +403,36 @@ function feedback(ok,it,detail,extra){const kid=KID(prof());beep(ok);
   document.body.appendChild(fb);$("#cont").onclick=()=>{fb.remove();L.i++;nextItem()};
   if(extra)extra();else if(it.w)sayEn(it.w.en);
   if(kid&&ok)setTimeout(()=>{const c=$("#cont");if(c)c.focus()},50)}
-function render(it){const kid=KID(prof());app.innerHTML=header()+`<div class="ex" id="ex"></div>`;bindQuit();const ex=$("#ex");
-  ({intro:rIntro,introPh:rIntroPh,pickPic:rPickPic,pickTr:rPickTr,pickEn:rPickEn,listen:rListen,match:rMatch,translate:rTranslate,listenPh:rListenPh,build:rBuild,fill:rFill,speak:rSpeak})[it.t](ex,it,kid)}
+function render(it){const kid=KID(prof());app.innerHTML=header()+`<div class="ex" id="ex"></div>`;bindQuit();top0();const ex=$("#ex");
+  ({konu:rKonu,intro:rIntro,introPh:rIntroPh,pickPic:rPickPic,pickTr:rPickTr,pickEn:rPickEn,listen:rListen,match:rMatch,translate:rTranslate,listenPh:rListenPh,build:rBuild,fill:rFill,speak:rSpeak})[it.t](ex,it,kid)}
 const spkBtns=t=>`<div class="spk"><button class="sb" data-say="${esc(t)}">🔊</button><button class="sb sm" data-slow="${esc(t)}">🐢</button></div>`;
 function bindSpk(ex){ex.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>say(b.dataset.say,"en",prof().slow));ex.querySelectorAll("[data-slow]").forEach(b=>b.onclick=()=>say(b.dataset.slow,"en",true))}
 function bottom(html){const b=document.createElement("div");b.className="bar";b.innerHTML=`<div class="in">${html}</div>`;app.appendChild(b);return b}
+
+/* ============================================================ konu anlatımı */
+function md(s){return esc(s).replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>")}
+function konuHtml(n){let h=`<div class="konu"><h2>📖 ${esc(n.t)}</h2>${n.p.map(x=>`<p>${md(x)}</p>`).join("")}`;
+  if(n.tb)h+=`<table class="ktab"><tr>${n.tb.h.map(x=>`<th>${esc(x)}</th>`).join("")}</tr>${n.tb.r.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table>`;
+  h+=`<div class="kh">Örnekler</div>${n.ex.map(e=>`<div class="kex"><div class="t"><b>${esc(e[0])}</b><span>${esc(e[1])}</span></div><button data-say="${esc(e[0])}" aria-label="Dinle">🔊</button></div>`).join("")}`;
+  h+=`<div class="kh">Sık yapılan hatalar</div>${n.x.map(x=>`<div class="kx">✗ <s>${esc(x[0])}</s> → <span class="ok">✓ ${esc(x[1])}</span><span class="why">${esc(x[2])}</span></div>`).join("")}`;
+  if(n.tip)h+=`<div class="ktip">💡 ${md(n.tip)}</div>`;return h+"</div>"}
+function kidSlides(ex,n){let k=0,my=0;const sl=n.kid;          // okumayan çocuk: resim gösterilir, Türkçe anlatılır, İngilizcesi iki kez söylenir
+  const draw=()=>{ex.innerHTML=`<div class="q">Dinle ve izle 👀</div><div class="slide"><div class="big" id="sp">${pic(sl[k][2])}</div>
+    <div class="sdots">${sl.map((_,j)=>`<i class="${j<=k?"on":""}"></i>`).join("")}</div><div class="spk"><button class="sb sm" id="sprev">◀</button><button class="sb" id="sagain">🔊</button><button class="sb sm" id="snext">▶</button></div></div>`;
+    $("#sagain").onclick=$("#sp").onclick=()=>play(false);$("#sprev").onclick=()=>{if(k>0){k--;draw();play(false)}};$("#snext").onclick=()=>{if(k<sl.length-1){k++;draw();play(true)}}};
+  async function play(auto){const me=++my,p=prof(),live=()=>me===my&&ex.isConnected;
+    await say(sl[k][0],"tr");if(!live())return;await sleep(250);if(!live())return;await say(sl[k][1],"en",p.slow);if(!live())return;await sleep(600);if(!live())return;
+    await say(sl[k][1],"en",true);if(!live())return;if(auto&&k<sl.length-1){await sleep(900);if(!live())return;k++;draw();play(true)}}
+  draw();play(true)}
+function rKonu(ex,it,kid){const n=UNITS[it.ui].notes,next=()=>{L.i++;nextItem()};
+  if(kid&&n.kid){kidSlides(ex,n);bottom(`<button class="btn" id="nx">👍 Tamam</button>`);$("#nx").onclick=next;return}
+  ex.innerHTML=konuHtml(n);bindSpk(ex);bottom(`<button class="btn" id="nx">Anladım, alıştırmalara geç</button>`);$("#nx").onclick=next}
+function showKonu(i){stopSay();const p=prof(),u=UNITS[i],n=u.notes;if(!n)return;L=null;
+  app.innerHTML=`<div class="lt konuv"><button class="x" id="kbk">✕</button><b style="flex:1">${u.icon} ${esc(u.title)}</b></div><div class="ex" id="ex"></div>`;const ex=$("#ex");$("#kbk").onclick=showHome;
+  if(KID(p)&&n.kid){kidSlides(ex,n);bottom(`<button class="btn ghost" id="rp">🔁 Baştan</button><button class="btn" id="ok">👍 Tamam</button>`);$("#rp").onclick=()=>showKonu(i);$("#ok").onclick=showHome;return}
+  ex.innerHTML=konuHtml(n);bindSpk(ex);top0();
+  bottom(`<button class="btn ghost" id="ok">Geri</button><button class="btn" id="st">Derse başla</button>`);$("#ok").onclick=showHome;
+  $("#st").onclick=()=>{if(!unlocked(p,i)){toast(KID(p)?"Önce önceki üniteyi bitirelim! 🔒":`🔒 Önce önceki ünitenin derslerini en az %${passOf(p)} ile geçmelisin`,3500);return}openUnit(i)}}
 
 function rIntro(ex,it,kid){const w=it.w;
   ex.innerHTML=`<div class="q">${kid?"Yeni kelime!":"Yeni kelime"}</div><div class="big">${pic(w.pic)||"🆕"}</div>${kid?"":`<div class="word">${esc(w.en)}</div><div class="tr">${esc(w.tr)}</div>`}${spkBtns(w.en)}`;
@@ -420,7 +514,11 @@ function rSpeak(ex,it,kid){const w=it.w,target=it.target;let tries=0;
   draw();instr(kid?"Dinle, sonra sen söyle":"",target)}
 
 function finish(){const p=prof(),m=L.meta,acc=L.total?Math.round(100*L.ok/L.total):100,xp=L.ok+(m.review?5:10),need=passOf(p),kid=KID(p);
-  p.xp=(p.xp||0)+xp;streakTouch(p);let unitNow=false,lesson=m.ui!==undefined&&m.li>=0,passed=true;
+  p.xp=(p.xp||0)+xp;streakTouch(p);p.maxS=Math.max(p.maxS||0,streakNow(p));
+  const lg=(p.log=p.log||{}),dk=today(),e=lg[dk]||(lg[dk]={n:0,xp:0,ok:0,tot:0,sec:0});   // günlük çalışma kaydı (rapor için)
+  e.n++;e.xp+=xp;e.ok+=L.ok;e.tot+=L.total;e.sec+=Math.min(3600,Math.round((Date.now()-L.start)/1000));
+  {const ks=Object.keys(lg).sort();while(ks.length>120)delete lg[ks.shift()]}
+  let unitNow=false,lesson=m.ui!==undefined&&m.li>=0,passed=true;
   if(lesson){const u=UNITS[m.ui],best=(p.best=p.best||{})[u.id]||(p.best[u.id]=[0,0,0]);best[m.li]=Math.max(best[m.li]||0,acc);
     passed=acc>=need;                                                  // geçme puanının altındaysa ders tamamlanmış sayılmaz, sonraki ders/ünite açılmaz
     if(passed){const d=p.done[u.id]||(p.done[u.id]=[]);if(!d.includes(m.li))d.push(m.li);unitNow=d.length===3}}
@@ -441,7 +539,7 @@ function finish(){const p=prof(),m=L.meta,acc=L.total?Math.round(100*L.ok/L.tota
 /* ============================================================ başlat */
 (async()=>{await loadP();if(!P.profiles.length&&window.KURS_SEED){P.profiles=window.KURS_SEED;saveP()}
   if(P.cur&&prof())showHome();else showProfiles()})();
-window.kursBack=()=>{if(L&&document.querySelector(".lt")){$("#quit").click();return true}if(document.querySelector(".top"))return false;showProfiles();return true};
+window.kursBack=()=>{if($("#quit")){$("#quit").click();return true}if(document.querySelector(".top,.profs"))return false;if(prof()){showHome();return true}showProfiles();return true};
 </script>
 </body>
 </html>
