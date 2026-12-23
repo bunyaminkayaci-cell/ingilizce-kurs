@@ -212,7 +212,7 @@ const KID=p=>p.age==="kucuk";
 function levelOf(p){let l="A0";UNITS.forEach((u,i)=>{if(unitDone(p,i)||i<p.start)l=u.level});return l}
 function passOf(p){return p.pass||({kucuk:60,cocuk:70}[p.age]||80)}             // dersi geçmek için gereken en az doğru oranı (%)
 function unitDone(p,i){return (p.done[UNITS[i].id]||[]).length>=3}
-function units(p){return UNITS.map((u,i)=>({u,i})).filter(x=>!KID(p)||x.u.level==="A0")}
+function units(p){return UNITS.map((u,i)=>({u,i})).filter(x=>KID(p)?x.u.level==="A0":!x.u.kid)}   // kid: 1 olan resimli ek üniteler sadece okumayan profilde
 function unlocked(p,i){if(i<=p.start)return true;const vis=units(p).map(x=>x.i),k=vis.indexOf(i);return k<=0||unitDone(p,vis[k-1])||(p.done[UNITS[i].id]||[]).length>0}
 function streakTouch(p){const d=today();if(!p.streak||!p.streak.d){p.streak={d,n:1};return}if(p.streak.d===d)return;
   const y=new Date();y.setDate(y.getDate()-1);const yd=y.getFullYear()+"-"+String(y.getMonth()+1).padStart(2,"0")+"-"+String(y.getDate()).padStart(2,"0");
